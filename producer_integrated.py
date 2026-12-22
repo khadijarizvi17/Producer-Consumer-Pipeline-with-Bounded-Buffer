@@ -1,0 +1,21 @@
+import threading
+import time
+
+
+class Producer(threading.Thread):
+    def __init__(self, producer_id, buffer, number_of_tasks):
+        super().__init__()
+        self.producer_id = producer_id
+        self.buffer = buffer
+        self.number_of_tasks = number_of_tasks
+
+    def run(self):
+        print(f"Producer {self.producer_id} started")
+
+        for i in range(1, self.number_of_tasks + 1):
+            task = f"Task-{self.producer_id}-{i}"
+            self.buffer.put(task)
+            print(f"Producer {self.producer_id} submitted: {task}")
+            time.sleep(0.1)  # Makes thread interleaving easier to observe
+
+        print(f"Producer {self.producer_id} finished")

@@ -1,0 +1,12 @@
+experiment,version,producers,consumers,buffer_size,total_tasks,avg_time_sec,std_time_sec,throughput_tasks_per_sec,speedup_vs_sequential
+baseline,sequential,1,1,0,1000,1.683017,0.022962,594.17,1.0
+combinations,multithreaded,1,1,10,1000,1.726571,0.012273,579.18,0.97
+combinations,multithreaded,2,2,10,1000,0.840545,0.007059,1189.7,2.0
+combinations,multithreaded,3,3,10,1000,0.552069,0.009035,1811.37,3.05
+combinations,multithreaded,4,4,10,1000,0.398379,0.008154,2510.18,4.22
+combinations,multithreaded,1,4,10,1000,0.408918,0.005501,2445.48,4.12
+combinations,multithreaded,4,1,10,1000,1.686856,0.013582,592.82,1.0
+buffer_size,multithreaded,3,3,1,1000,0.526672,0.007748,1898.71,3.2
+buffer_size,multithreaded,3,3,5,1000,0.523237,0.006974,1911.18,3.22
+buffer_size,multithreaded,3,3,10,1000,0.530777,0.007011,1884.03,3.17
+buffer_size,multithreaded,3,3,50,1000,0.540362,0.013103,1850.61,3.11
